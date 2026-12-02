@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Stremio Google Search",
   "version": "2.0.0",
-  "description": "Adds Stremio to the watch movie/series button in google search",
+  "description": "Opens movies and series from Google, DuckDuckGo, and Brave Search in Stremio Web in a new tab",
   "icons": {
     "16": "images/icon_16x16.png",
     "32": "images/icon_32x32.png",
@@ -14,23 +14,14 @@
       "js": ["scripts/script.js"],
       "css": ["styles/styles.css"],
       "matches": [
-        "*://*.google.com/search*",
-        "*://google.com/search*",
-        "*://*.duckduckgo.com/*",
-        "*://duckduckgo.com/*"
+        "https://*.google.com/search*",
+        "https://google.com/search*",
+        "https://*.duckduckgo.com/*",
+        "https://duckduckgo.com/*",
+        "https://search.brave.com/*",
+        "https://*.search.brave.com/*"
       ],
       "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["images/stremio-logo-small.png"],
-      "matches": [
-        "*://*.google.com/*",
-        "*://google.com/*",
-        "*://*.duckduckgo.com/*",
-        "*://duckduckgo.com/*"
-      ]
     }
   ]
 }

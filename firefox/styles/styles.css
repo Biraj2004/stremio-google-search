@@ -52,7 +52,7 @@
   display: grid;
   place-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  transition: none;
   user-select: none;
   -webkit-user-select: none;
   box-sizing: border-box;
@@ -60,12 +60,20 @@
 
 #floating-btn:hover {
   transform: scale(1.08);
+  transition: transform 0.15s ease;
 }
 
-.fab-hidden {
-  transform: translateY(100px) !important;
+#floating-btn.fab-entering {
+  opacity: 0 !important;
+  transform: scale(0.85) !important;
+  pointer-events: none !important;
+}
+
+#floating-btn.fab-hidden {
+  transform: scale(0.85) !important;
   opacity: 0 !important;
   pointer-events: none !important;
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out !important;
 }
 
 @keyframes quickLinkAppeared {  

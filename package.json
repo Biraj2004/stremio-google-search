@@ -1,19 +1,22 @@
 {
   "name": "stremio-google-search",
   "version": "2.0.0",
-  "description": "Adds Stremio to the watch movie/series button in Google Search and DuckDuckGo",
+  "description": "Opens movies and series from Google, DuckDuckGo, and Brave Search in Stremio Web in a new tab",
   "scripts": {
     "sync": "node sync.js",
     "test": "node --test test/extension.test.js",
-    "lint": "npx web-ext lint --source-dir ./firefox",
+    "lint": "npx --no-install web-ext lint --source-dir ./firefox",
     "build": "node build.js"
   },
   "keywords": [
     "stremio",
     "google-search",
     "duckduckgo",
+    "brave-search",
     "browser-extension",
     "chrome-extension",
+    "edge-extension",
+    "opera-extension",
     "firefox-addon"
   ],
   "author": "",

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 // 1. Sync shared files into chrome/ and firefox/
 require('./sync.js');
@@ -29,7 +29,7 @@ function createZipWithRootFolder(sourceDir, archiveBaseName) {
     fs.unlinkSync(zipPath);
   }
 
-  execSync(`tar -a -c -f "${zipPath}" -C "${tempStaging}" "${archiveBaseName}"`);
+  execFileSync('tar', ['-a', '-c', '-f', zipPath, '-C', tempStaging, archiveBaseName]);
   console.log(`Created: extensions/${archiveBaseName}.zip (containing folder '${archiveBaseName}/')`);
 }
 

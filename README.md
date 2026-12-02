@@ -2,21 +2,21 @@
 
 <img src="./chrome/images/icon_128x128.png" alt="Stremio Google Search Logo" width="96" height="96" />
 
-# Stremio Google & DuckDuckGo Search
+# Stremio Google, DuckDuckGo & Brave Search
 
-**One-click streaming shortcuts injected directly into your search results.**
+**One-click Stremio Web shortcuts injected directly into your search results.**
 
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg?style=flat-square)](./package.json)
-[![Manifest V3](https://img.shields.io/badge/manifest-v3%20(Chrome)-informational?style=flat-square)](./chrome/manifest.json)
+[![Manifest V3](https://img.shields.io/badge/manifest-v3%20(Chrome%20%7C%20Edge%20%7C%20Opera)-informational?style=flat-square)](./chrome/manifest.json)
 [![Manifest V2](https://img.shields.io/badge/manifest-v2%20(Firefox)-informational?style=flat-square)](./firefox/manifest.json)
-[![Tests](https://img.shields.io/badge/tests-13%20passing-brightgreen.svg?style=flat-square)](./test/extension.test.js)
+[![Tests](https://img.shields.io/badge/tests-29%20passing-brightgreen.svg?style=flat-square)](./test/extension.test.js)
 [![Linter](https://img.shields.io/badge/web--ext%20lint-0%20warnings-brightgreen.svg?style=flat-square)](./firefox)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
 <p align="center">
   <a href="#-overview">Overview</a> •
+  <a href="#-where-it-works">Where It Works</a> •
   <a href="#-features">Features</a> •
-  <a href="#-browser-support">Browser Support</a> •
   <a href="#-installation">Installation</a> •
   <a href="#-how-it-works">How It Works</a> •
   <a href="#-development-workflow">Development</a> •
@@ -29,33 +29,47 @@
 
 ## 📖 Overview
 
-**Stremio Google Search** seamlessly connects your everyday web searches with your local [Stremio](https://www.stremio.com/) media library. When you search for any film or television show on **Google** or **DuckDuckGo**, the extension inspects the page for recognized IMDb identifiers (`tt\d+`) and instantly injects a native-feeling **"Watch on Stremio"** action button.
+**Stremio Google Search** seamlessly connects your everyday web searches with [Stremio Web](https://web.stremio.com/). When you search for any film or television show on **Google**, **DuckDuckGo**, or **Brave Search**, the extension inspects the page for recognized IMDb identifiers (`tt\d+`) and instantly injects a native-feeling **"Watch on Stremio"** action button that opens directly in Stremio Web in a new tab—with no desktop app prompt, popup, or extra noise.
 
-If streaming options are already shown by the search engine, Stremio appears alongside existing providers (Netflix, Prime Video, Apple TV, etc.). If no native streaming cards exist, an unobtrusive floating button appears at the bottom of the viewport so you can launch the title in Stremio with a single click.
+If streaming options or knowledge cards are shown by the search engine, Stremio integrates directly into the card. If no native card exists, an unobtrusive floating button appears at the bottom of the viewport so you can open the title in Stremio Web with a single click.
+
+---
+
+## 🌍 Where It Works
+
+### Target Player
+- **Stremio Web Only**: [`https://web.stremio.com/`](https://web.stremio.com/) — opens movies and series in a new tab (`https://web.stremio.com/#/detail/{movie|series}/{tt...}`) with no desktop app prompt, popup, or sound.
+
+### Supported Search Engines (HTTPS)
+
+| Search Engine | Matched URLs | Integration Style |
+| :--- | :--- | :--- |
+| **Google Search** | `https://*.google.com/search*`, `https://google.com/search*` | Replaces default watch provider (keeping watchlist actions), or falls back to side `#floating-btn` |
+| **DuckDuckGo** | `https://*.duckduckgo.com/*`, `https://duckduckgo.com/*` | Injects horizontally into sidebar **Quick links** (`about` / `about-redesign`), or falls back to `#floating-btn` |
+| **Brave Search** | `https://search.brave.com/*`, `https://*.search.brave.com/*` | Displays side `#floating-btn` using `#infobox` or `<cite>` IMDb detection (without altering `#infobox`) |
+
+### Supported Browsers
+
+| Browser | Manifest Version | Engine | Package / Folder | Status |
+| :--- | :---: | :--- | :--- | :---: |
+| **Google Chrome** | V3 | Chromium | [`chrome/`](./chrome) / `stremio-google-search-chrome-v2.0.0.zip` | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
+| **Brave Browser** | V3 | Chromium | [`chrome/`](./chrome) / `stremio-google-search-chrome-v2.0.0.zip` | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
+| **Microsoft Edge** | V3 | Chromium | [`chrome/`](./chrome) / `stremio-google-search-chrome-v2.0.0.zip` | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
+| **Opera / Vivaldi** | V3 | Chromium | [`chrome/`](./chrome) / `stremio-google-search-chrome-v2.0.0.zip` | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
+| **Mozilla Firefox (Desktop & Android)** | V2 | Gecko | [`firefox/`](./firefox) / `stremio-google-search-firefox-v2.0.0.zip` | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
 
 ---
 
 ## ✨ Features
 
-- 🎬 **Native Media Action Integration**: Adds a styled Stremio button directly into Google's "Ways to watch" panel without displacing existing providers.
-- 🦆 **DuckDuckGo Quick Links**: Hooks into DuckDuckGo's sidebar knowledge cards to insert a Stremio link directly in the quick links section.
+- 🎬 **Native Media Action Integration**: Adds a styled Stremio button directly into Google's "Ways to watch" panel without displacing watchlist actions.
+- 🦆 **DuckDuckGo Quick Links**: Hooks into DuckDuckGo's sidebar knowledge cards (`about` & `about-redesign`) to insert a Stremio link in Quick links, with FAB fallback.
+- 🦁 **Brave Search Floating Button**: Reads Brave Search's `#infobox` (or `<cite>` organic results) and shows the side floating button cleanly above any existing bottom-right widgets, with a 0.75s appear delay, 250px scroll-hide, blink-hide, and instant scroll-up reappear.
 - 🎯 **Floating Action Button (FAB) Fallback**: Displays a clean, non-intrusive floating button if standard search cards are absent or minimized.
 - ⏱️ **Dismissal Gesture**: Long-press or click-and-hold the floating button for 1 second to dismiss it if it gets in the way.
 - ⚡ **SPA & Dynamic Navigation Ready**: Monitors DOM mutations using a debounced observer to ensure results are detected during client-side search query transitions without page refreshes.
-- 🔒 **Secure & AMO-Compliant**: Zero `innerHTML` string parsing, strict DOM sanitization, and full adherence to Mozilla's built-in data collection consent guidelines.
+- 🔒 **Zero-Permission & Security Hardened**: Zero `innerHTML`/`eval` usage, zero network calls or tracking, zero browser permissions/background scripts, HTTPS-only content script matching, strict `imdb.com` + `tt\d+` validation, `noopener noreferrer` new-tab links, and full adherence to Mozilla's `data_collection_permissions: ["none"]`.
 - 📱 **Mobile & Desktop Views Supported**: Adapts layout smoothly whether viewed on desktop screens or mobile viewports.
-
----
-
-## 🌐 Browser Support
-
-| Browser | Manifest Version | Engine | Status |
-| :--- | :---: | :--- | :---: |
-| **Google Chrome** | V3 | Chromium | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
-| **Brave Browser** | V3 | Chromium | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
-| **Microsoft Edge** | V3 | Chromium | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
-| **Opera / Vivaldi** | V3 | Chromium | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
-| **Mozilla Firefox** | V2 | Gecko | ![Ready](https://img.shields.io/badge/Ready-brightgreen?style=flat-square) |
 
 ---
 
@@ -65,16 +79,17 @@ If streaming options are already shown by the search engine, Stremio appears alo
 
 1. Clone or download this repository to your local machine:
    ```bash
-   git clone https://github.com/your-username/stremio-google-search.git
+   git clone https://github.com/Biraj2004/stremio-google-search.git
    ```
 2. Open your browser's extension management page:
    - **Chrome**: `chrome://extensions`
    - **Brave**: `brave://extensions`
    - **Edge**: `edge://extensions`
+   - **Opera**: `opera://extensions`
 3. Toggle **Developer mode** on (typically in the top-right corner).
 4. Click **Load unpacked**.
 5. Select the [`chrome`](./chrome) directory from this repository.
-6. Open Google or DuckDuckGo and search for a movie (e.g. *Interstellar* or *Breaking Bad*).
+6. Open Google, DuckDuckGo, or Brave Search and search for a movie (e.g. *Interstellar* or *Breaking Bad*).
 
 ### Mozilla Firefox
 
@@ -91,7 +106,7 @@ If streaming options are already shown by the search engine, Stremio appears alo
 ## 🔍 How It Works
 
 ```text
-[ Search Page (Google / DDG) ]
+[ Search Page (Google / DuckDuckGo / Brave Search) ]
              │
              ▼
     Extract IMDb ID (tt\d+)
@@ -104,21 +119,23 @@ If streaming options are already shown by the search engine, Stremio appears alo
 Inspect Page    Do Nothing
 Structure
      │
-     ├─► Watch Options Row Exists ──► Prepend Stremio CTA button
+     ├─► Google Watch Options     ──► Prepend Stremio CTA button
      ├─► DuckDuckGo Quick Links   ──► Insert into quick-links list
+     ├─► Brave Search             ──► Side Floating Action Button (FAB)
      └─► Standalone Search Result ──► Fallback to Floating Action Button (FAB)
 ```
 
-1. **Detection**: Upon page idle or DOM update, [`shared/scripts/script.js`](./shared/scripts/script.js) scans for anchor tags referencing `imdb.com/title/tt*`.
-2. **Classification**: Detects content type (`movie` vs `series`) based on page metadata or television schema markers.
-3. **Deep Linking**: Formats a Stremio application URI:
+1. **Detection**: Upon page idle or DOM update, [`shared/scripts/script.js`](./shared/scripts/script.js) scans for anchor tags referencing `imdb.com/title/tt*` (with `<cite>` fallback on Brave organic results).
+2. **Classification**: Detects content type (`movie` vs `series`) based on page metadata, television schema markers, or infobox actions.
+3. **Web Linking**: Formats a Stremio Web URL that opens in a new tab:
    ```text
-   stremio:///detail/{contentType}/{imdbCode}
+   https://web.stremio.com/#/detail/{contentType}/{imdbCode}
    ```
 4. **Rendering**:
-   - On desktop Google: prepends an action card containing the Stremio logo and tagline.
-   - On DuckDuckGo: clones and inserts an item into the "Quick links" bar.
-   - On minimal results: spawns an unobtrusive `#floating-btn` with auto-hide behavior on scroll down.
+   - On desktop Google: replaces the default streaming provider button with Stremio (preserving watchlist buttons), prioritizing `#rhs` Knowledge Panel IMDb links.
+   - On DuckDuckGo: clones and inserts an item horizontally into the "Quick links" grid/bar.
+   - On Brave Search: displays the side `#floating-btn` using `#infobox` or `<cite>` IMDb detection without altering `#infobox`.
+   - On minimal results / FAB fallback: spawns `#floating-btn` with a `0.75s` appear delay, automatic clearance above existing bottom-right widgets, `250px` scroll-down blink-hide, and instant scroll-up reappear.
 
 ---
 
@@ -179,11 +196,13 @@ npm test
 ```
 
 Tests verify:
-- ✅ **Manifest Validity**: Checks JSON syntax, required keys, icon files, and Gecko permissions.
+- ✅ **Manifest Validity & Least Privilege**: Checks JSON syntax, HTTPS-only matches, icon files, Gecko/Android permissions, and absence of unnecessary permissions/popups.
 - ✅ **Sync Integrity**: Verifies exact byte matching between `shared/`, `chrome/`, and `firefox/`.
-- ✅ **IMDb Parsing**: Validates title extraction across desktop, mobile, and redirected URLs.
+- ✅ **IMDb Parsing**: Validates title extraction across Google, DuckDuckGo, and Brave Search `<cite>` results while rejecting spoofed non-IMDb hosts.
 - ✅ **DOM Injections**: Tests button creation, CTA styling, duplicate prevention, and fallback FAB triggering.
+- ✅ **Security & Privacy**: Audits against unsafe HTML/eval/network/storage APIs, validates `tt\d+` URL construction, verifies strict hostname dispatch, and checks cloned-link attribute sanitization.
 - ✅ **Interaction Handlers**: Tests long-press timer dismissal and scroll-hiding mechanisms.
+- ✅ **Release Archives**: Verifies zip contents and root folder structure for both Chrome/Edge/Opera and Firefox builds.
 
 ---
 
